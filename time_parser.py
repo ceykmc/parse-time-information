@@ -2,11 +2,11 @@ from typing import List
 
 import jionlp as jio
 
-from time_analysis_result import TimeParseResult
+from time_parse_result import TimeParseResult
 
 
-class TimeAnalyzerJIO:
-    def analyze(self, text: str) -> List[TimeParseResult]:
+class TimeParserJioNLP:
+    def parse_time(self, text: str) -> List[TimeParseResult]:
         # 调用 JioNLP 的 ner.extract_time，设置 with_parsing=True
         results = jio.ner.extract_time(text, with_parsing=True)
 
@@ -40,7 +40,7 @@ def main():
     time_analyzer = TimeAnalyzerJIO()
     results = time_analyzer.analyze(text)
     for result in results:
-        print(result)
+        print(result.model_dump_json(indent=4))
 
 
 if __name__ == "__main__":
